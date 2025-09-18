@@ -128,49 +128,4 @@ Note: value is bytes; the example above shows base64 for "bar".
 Prometheus
 Point your Prometheus to scrape http://localhost:8080/metrics (or the REST port of any node). Example counters include dcache_grpc_requests_total.
 
-Contribution Guidelines
-- Fork the repository and create a feature branch
-- Keep changes focused and add tests where practical
-- Run go fmt, go vet, and ensure go build ./... succeeds
-- If you modify proto files, regenerate stubs and commit the generated code
-- Open a pull request with a clear description and rationale
-
-Troubleshooting
-- Ports already in use: Change the --grpc/--rest flags to unused ports
-- Protobuf toolchain not found: Ensure protoc and protoc-gen-go / protoc-gen-go-grpc are installed and on PATH
-- Windows PowerShell quirks: Use separate lines instead of shell chaining like &&
-- Script execution policy: If run-local.ps1 doesn’t execute, start PowerShell as Administrator and run: Set-ExecutionPolicy RemoteSigned
-- Build error on grpc Replicate items: Ensure you are on the current code where Replicate uses []*dcachev1.KeyValue
-- Firewall/AV blocking localhost ports: Temporarily allow the app on local firewall or choose different ports
-
-Future Improvements
-- Real cluster discovery and membership (gossip/serf/raft)
-- Persistent storage options and write-through/write-back policies
-- Advanced replication and quorum-based reads/writes
-- Sharding-aware REST gateway and client SDKs
-- Better observability: histograms, traces, dashboards
-- Docker Compose for multi-node local setup
-
-License
-MIT License
-
-Copyright (c) 2025 Utkarsh
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
