@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package dcache.v1;
+
+option go_package = "github.com/utkarsh/local-dcache/proto/dcachev1;dcachev1";
+
+message Empty {}
+
+message NodeInfo {
+	string id = 1;
+	string address = 2; // host:port for gRPC
+}
+
+message KeyValue {
+	string key = 1;
+	bytes value = 2;
+	int64 ttl_ms = 3; // 0 means no ttl
+}
+
+message Key { string key = 1; }
+
+message GetResponse {
+	bytes value = 1;
+	bool found = 2;
+}
+
+message Ack { bool ok = 1; string message = 2; }
+
+message ReplicateBatch {
+	repeated KeyValue items = 1;
+}
+
+service CacheService {
+	rpc Get(Key) returns (GetResponse);
+	rpc Set(KeyValue) returns (Ack);
+	rpc Delete(Key) returns (Ack);
+
+	// Cluster operations
+	rpc Heartbeat(NodeInfo) returns (Ack);
+	rpc Replicate(ReplicateBatch) returns (Ack);
+}
+
+
